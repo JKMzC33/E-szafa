@@ -14,6 +14,15 @@ dependencies = [
 org = "com.eszafa"
 product = "Wirtualna Szafa"
 company = "eszafa"
-# Katalog ze statycznymi zasobami (ikona, splash)
+# Predefiniowane uprawnienia cross-platform (aparat + biblioteka zdjęć).
+permissions = ["camera", "photo_library"]
+
+# Katalog ze statycznymi zasobami (ikona: src/assets/icon.png)
 [tool.flet.app]
 path = "src"
+
+# Uprawnienia Androida do odczytu zdjęć z galerii:
+# READ_MEDIA_IMAGES — Android 13+ (API 33+), READ_EXTERNAL_STORAGE — Android ≤12.
+[tool.flet.android.permission]
+"android.permission.READ_MEDIA_IMAGES" = true
+"android.permission.READ_EXTERNAL_STORAGE" = true

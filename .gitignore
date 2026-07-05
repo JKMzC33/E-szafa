@@ -1,0 +1,35 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Środowiska wirtualne ---
+.venv/
+venv/
+env/
+
+# --- IDE ---
+.idea/
+.vscode/
+
+# --- Dane aplikacji (NIE commitować bazy ani zdjęć użytkownika) ---
+*.db
+*.sqlite
+*.sqlite3
+storage/
+data/
+photos/
+thumbnails/
+
+# --- Build Flet / Android ---
+*.apk
+*.aab
+.flet/
+
+# --- System ---
+.DS_Store
+Thumbs.db

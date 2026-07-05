@@ -23,7 +23,7 @@ def empty_state(
 
     return ft.Container(
         expand=True,
-        alignment=ft.alignment.center,
+        alignment=ft.Alignment.CENTER,
         content=ft.Column(
             controls,
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,

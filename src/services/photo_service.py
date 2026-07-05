@@ -25,6 +25,22 @@ def _unique_name(source: Path, index: int) -> str:
     return f"item_{index}{suffix}"
 
 
+def next_photo_index() -> int:
+    """Zwraca kolejny wolny indeks zdjęcia na podstawie plików w katalogu.
+
+    Skanuje istniejące pliki `item_<n>.*` i zwraca max+1 (lub 1, gdy brak).
+    Dzięki temu nazwy są unikatowe bez użycia losowości/czasu.
+    """
+    ensure_dirs()
+    max_index = 0
+    for file in PHOTOS_DIR.glob("item_*"):
+        stem = file.stem  # np. "item_12"
+        _, _, num = stem.partition("_")
+        if num.isdigit():
+            max_index = max(max_index, int(num))
+    return max_index + 1
+
+
 def save_photo(source_path: str, index: int) -> tuple[str, str]:
     """Zapisuje oryginał i miniaturę dla wskazanego zdjęcia.
 

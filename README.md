@@ -50,8 +50,8 @@ flet build apk
 
 ## Etapy implementacji
 
-1. **Szkielet** — nawigacja, pełny schemat SQLite, seed. ⬅ *obecny etap*
-2. **MVP** — dodawanie ubrania (zdjęcie + kategoria + kontener), siatka, szczegóły, przenoszenie, usuwanie.
-3. **Tagi i filtry** — grupy tagów, filtrowanie, multi-select, akcje zbiorcze.
-4. **Outfity** — kreator, status dostępności.
-5. **Szlif** — backup/eksport, ikona, `flet build apk`.
+1. **Szkielet** — nawigacja, pełny schemat SQLite, seed. ✅
+2. **MVP** — dodawanie ubrania (zdjęcie + kategoria + kontener), siatka, szczegóły, przenoszenie, usuwanie. ✅
+3. **Tagi i filtry** — grupy tagów, filtrowanie (kategoria + tagi + tekst), multi-select, akcje zbiorcze. ✅
+4. **Outfity** — kreator (multi-select), status dostępności, „pokaż outfity z ubraniem". ✅
+5. **Szlif** — backup/eksport (ZIP: baza + zdjęcia) i import w Ustawieniach. ✅ (pozostaje: ikona + `flet build apk`)

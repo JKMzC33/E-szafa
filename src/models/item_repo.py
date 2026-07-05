@@ -83,8 +83,9 @@ class ItemRepository(BaseRepository):
         size: str | None = None,
         brand: str | None = None,
         notes: str | None = None,
+        tag_ids: list[int] | None = None,
     ) -> int:
-        return self.insert(
+        item_id = self.insert(
             """
             INSERT INTO clothing_items
                 (name, photo_path, thumbnail_path, category_id, container_id,
@@ -94,6 +95,10 @@ class ItemRepository(BaseRepository):
             (name, photo_path, thumbnail_path, category_id, container_id,
              color, size, brand, notes),
         )
+        if tag_ids:
+            from models.tag_repo import TagRepository
+            TagRepository().set_item_tags(item_id, tag_ids)
+        return item_id
 
     def update(
         self,
@@ -107,6 +112,7 @@ class ItemRepository(BaseRepository):
         size: str | None,
         brand: str | None,
         notes: str | None,
+        tag_ids: list[int] | None = None,
     ) -> None:
         self.execute(
             """
@@ -119,6 +125,9 @@ class ItemRepository(BaseRepository):
             (name, photo_path, thumbnail_path, category_id, container_id,
              color, size, brand, notes, item_id),
         )
+        if tag_ids is not None:
+            from models.tag_repo import TagRepository
+            TagRepository().set_item_tags(item_id, tag_ids)
 
     def move(self, item_id: int, to_container_id: int) -> None:
         """Przenosi ubranie do innego kontenera i zapisuje wpis w historii."""
